@@ -557,6 +557,23 @@ subdirs = [
     "soong",
 ]
 
+cc_prebuilt_library {
+    name: "libpython3.11",
+    export_include_dirs: [
+        "clang-r536225/python3/include/python3.11",
+    ],
+    host_supported: true,
+    device_supported: false,
+    compile_multilib: "64",
+    target: {
+        glibc_x86_64: {
+            srcs: [
+                "clang-r536225/python3/lib/libpython3.11.so",
+            ],
+        },
+    }
+}
+
 filegroup {
     name: "py-clang-srcs",
     srcs: [
